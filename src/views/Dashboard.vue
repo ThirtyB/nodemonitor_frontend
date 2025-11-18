@@ -27,26 +27,102 @@
         </n-space>
       </n-card>
 
+      <n-card title="调试信息">
+        <n-descriptions :column="1" bordered>
+          <n-descriptions-item label="用户名">
+            {{ authStore.user?.username || '未加载' }}
+          </n-descriptions-item>
+          <n-descriptions-item label="角色">
+            {{ authStore.user?.role?.name || '未加载' }}
+          </n-descriptions-item>
+          <n-descriptions-item label="权限原始数据">
+            <n-code :code="JSON.stringify(authStore.user?.role?.permissions, null, 2)" language="json" />
+          </n-descriptions-item>
+          <n-descriptions-item label="解析后的权限">
+            <n-space vertical>
+              <n-text v-if="!authStore.user?.role?.permissions" depth="3">
+                无权限信息
+              </n-text>
+              <n-tag
+                v-for="permission in getPermissions(authStore.user?.role?.permissions)"
+                :key="permission"
+                size="small"
+                type="info"
+              >
+                {{ permission }}
+              </n-tag>
+            </n-space>
+          </n-descriptions-item>
+          <n-descriptions-item label="权限检查测试">
+            <n-space vertical>
+              <n-space>
+                <n-text>user:read:</n-text>
+                <n-tag :type="authStore.hasPermission('user:read') ? 'success' : 'error'">
+                  {{ authStore.hasPermission('user:read') ? '有权限' : '无权限' }}
+                </n-tag>
+              </n-space>
+              <n-space>
+                <n-text>user:create:</n-text>
+                <n-tag :type="authStore.hasPermission('user:create') ? 'success' : 'error'">
+                  {{ authStore.hasPermission('user:create') ? '有权限' : '无权限' }}
+                </n-tag>
+              </n-space>
+              <n-space>
+                <n-text>role:read:</n-text>
+                <n-tag :type="authStore.hasPermission('role:read') ? 'success' : 'error'">
+                  {{ authStore.hasPermission('role:read') ? '有权限' : '无权限' }}
+                </n-tag>
+              </n-space>
+              <n-space>
+                <n-text>role:create:</n-text>
+                <n-tag :type="authStore.hasPermission('role:create') ? 'success' : 'error'">
+                  {{ authStore.hasPermission('role:create') ? '有权限' : '无权限' }}
+                </n-tag>
+              </n-space>
+            </n-space>
+          </n-descriptions-item>
+          <n-descriptions-item label="认证状态">
+            <n-tag :type="authStore.isAuthenticated ? 'success' : 'error'">
+              {{ authStore.isAuthenticated ? '已认证' : '未认证' }}
+            </n-tag>
+          </n-descriptions-item>
+        </n-descriptions>
+      </n-card>
+
       <n-grid x-gap="12" y-gap="12" cols="1 s:2 m:3 l:4">
         <n-grid-item>
           <n-card title="用户管理" hoverable>
             <template #header-extra>
-              <n-button type="primary" @click="$router.push('/dashboard/users')">
+              <n-button 
+                type="primary" 
+                @click="$router.push('/dashboard/users')"
+                :disabled="!authStore.hasPermission('user:read')"
+              >
                 管理
               </n-button>
             </template>
             <p>管理系统用户，包括创建、编辑、删除用户等操作。</p>
+            <n-text v-if="!authStore.hasPermission('user:read')" depth="3" type="warning">
+              您没有查看用户列表的权限
+            </n-text>
           </n-card>
         </n-grid-item>
         
         <n-grid-item>
           <n-card title="权限管理" hoverable>
             <template #header-extra>
-              <n-button type="primary" @click="$router.push('/dashboard/roles')">
+              <n-button 
+                type="primary" 
+                @click="$router.push('/dashboard/roles')"
+                :disabled="!authStore.hasPermission('role:read')"
+              >
                 管理
               </n-button>
             </template>
             <p>管理系统角色和权限，配置用户访问权限。</p>
+            <n-text v-if="!authStore.hasPermission('role:read')" depth="3" type="warning">
+              您没有查看角色列表的权限
+            </n-text>
           </n-card>
         </n-grid-item>
         
@@ -86,6 +162,27 @@ import {
 } from '@vicons/ionicons5'
 
 const authStore = useAuthStore()
+
+const getPermissions = (permissions) => {
+  if (!permissions) return []
+  
+  // 如果权限是 "all"，返回所有可能的权限
+  if (permissions === 'all') {
+    return [
+      'user:read', 'user:create', 'user:update', 'user:delete',
+      'role:read', 'role:create', 'role:update', 'role:delete',
+      'monitor:read', 'alert:read', 'alert:manage'
+    ]
+  }
+  
+  try {
+    return typeof permissions === 'string' 
+      ? permissions.split(',').filter(p => p.trim())
+      : permissions
+  } catch {
+    return []
+  }
+}
 
 onMounted(() => {
   if (!authStore.user) {

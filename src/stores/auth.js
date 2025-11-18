@@ -10,12 +10,28 @@ export const useAuthStore = defineStore('auth', () => {
   const isAuthenticated = computed(() => !!token.value)
 
   const hasPermission = (permission) => {
-    if (!user.value?.role?.permissions) return false
-    const permissions = user.value.role.permissions
-    if (typeof permissions === 'string') {
-      return permissions.split(',').includes(permission)
+    if (!user.value?.role?.permissions) {
+      console.log('No permissions found for user:', user.value)
+      return false
     }
-    return permissions.includes(permission)
+    const permissions = user.value.role.permissions
+    console.log('Checking permission:', permission, 'Available permissions:', permissions)
+    
+    // 如果权限是 "all"，则拥有所有权限
+    if (permissions === 'all') {
+      console.log('User has all permissions')
+      return true
+    }
+    
+    if (typeof permissions === 'string') {
+      const permissionList = permissions.split(',').map(p => p.trim())
+      const hasPermission = permissionList.includes(permission)
+      console.log('Permission check result:', hasPermission)
+      return hasPermission
+    }
+    const hasPermission = permissions.includes(permission)
+    console.log('Permission check result:', hasPermission)
+    return hasPermission
   }
 
   const login = async (credentials) => {

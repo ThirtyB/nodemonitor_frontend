@@ -149,6 +149,12 @@ const userMenuOptions = [
 ]
 
 const handleMenuSelect = (key) => {
+  // 检查权限
+  const route = router.getRoutes().find(r => r.name === key)
+  if (route?.meta?.permission && !userStore.hasPermission(route.meta.permission)) {
+    message.warning('您没有访问该页面的权限')
+    return
+  }
   router.push({ name: key })
 }
 

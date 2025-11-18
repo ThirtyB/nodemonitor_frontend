@@ -89,7 +89,12 @@ router.beforeEach(async (to, from, next) => {
   
   // DashboardHome 不需要权限检查
   if (to.meta.permission && to.name !== 'DashboardHome' && !authStore.hasPermission(to.meta.permission)) {
+    // 使用 next 而不是直接跳转，避免循环
     next('/dashboard')
+    // 延迟显示消息，避免在路由跳转过程中被阻断
+    setTimeout(() => {
+      console.warn('您没有访问该页面的权限')
+    }, 100)
     return
   }
   
