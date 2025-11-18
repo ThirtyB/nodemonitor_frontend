@@ -26,7 +26,7 @@
 <script setup>
 import { ref, onMounted, h } from 'vue'
 import { useRouter } from 'vue-router'
-import { useMessage, useDialog } from 'naive-ui'
+import { useMessage, useDialog, NIcon } from 'naive-ui'
 import { useAlertsStore } from '@/stores/alerts'
 import {
   CreateOutline,
@@ -137,38 +137,51 @@ const columns = [
   {
     title: '操作',
     key: 'actions',
-    render: (row) => h(
-      'div',
-      { style: { display: 'flex', gap: '8px' } },
-      [
-        h(
-          'n-button',
-          {
-            size: 'small',
-            onClick: () => viewRule(row.id)
-          },
-          { icon: () => h(EyeOutline) }
-        ),
-        h(
-          'n-button',
-          {
-            size: 'small',
-            type: 'primary',
-            onClick: () => editRule(row.id)
-          },
-          { icon: () => h(CreateOutline) }
-        ),
-        h(
-          'n-button',
-          {
-            size: 'small',
-            type: 'error',
-            onClick: () => deleteRule(row)
-          },
-          { icon: () => h(TrashOutline) }
-        )
-      ]
-    )
+    render: (row) => {
+      console.log('Rendering actions for rule:', row)
+      return h(
+        'div',
+        { style: { display: 'flex', gap: '8px' } },
+        [
+          h(
+            'n-button',
+            {
+              size: 'small',
+              type: 'primary',
+              onClick: () => {
+                console.log('View rule clicked:', row.id)
+                viewRule(row.id)
+              }
+            },
+            '查看'
+          ),
+          h(
+            'n-button',
+            {
+              size: 'small',
+              type: 'warning',
+              onClick: () => {
+                console.log('Edit rule clicked:', row.id)
+                editRule(row.id)
+              }
+            },
+            '编辑'
+          ),
+          h(
+            'n-button',
+            {
+              size: 'small',
+              type: 'error',
+              onClick: () => {
+                console.log('Delete rule clicked:', row.id)
+                deleteRule(row)
+              }
+            },
+            '删除'
+          )
+        ]
+      )
+    }
   }
 ]
 

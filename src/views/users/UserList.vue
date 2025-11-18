@@ -124,27 +124,30 @@ const columns = [
           'n-button',
           {
             size: 'small',
+            circle: true,
             onClick: () => viewUser(row.id)
           },
-          { icon: () => h(EyeOutline) }
+          { default: () => h(EyeOutline) }
         ),
         h(
           'n-button',
           {
             size: 'small',
             type: 'primary',
+            circle: true,
             onClick: () => editUser(row.id)
           },
-          { icon: () => h(CreateOutline) }
+          { default: () => h(CreateOutline) }
         ),
         h(
           'n-button',
           {
             size: 'small',
             type: 'error',
+            circle: true,
             onClick: () => deleteUser(row)
           },
-          { icon: () => h(TrashOutline) }
+          { default: () => h(TrashOutline) }
         )
       ]
     )

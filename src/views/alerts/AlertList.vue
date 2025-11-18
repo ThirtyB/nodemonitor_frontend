@@ -118,7 +118,7 @@ const columns = [
         {
           icon: () => h(iconMap[row.severity] || WarningOutline)
         },
-        getSeverityLabel(row.severity)
+        { default: () => getSeverityLabel(row.severity) }
       )
     }
   },
@@ -185,18 +185,20 @@ const columns = [
           'n-button',
           {
             size: 'small',
+            circle: true,
             onClick: () => viewAlert(row.id)
           },
-          { icon: () => h(EyeOutline) }
+          { default: () => h(EyeOutline) }
         ),
         !row.is_resolved ? h(
           'n-button',
           {
             size: 'small',
             type: 'success',
+            circle: true,
             onClick: () => resolveAlert(row)
           },
-          { icon: () => h(CheckmarkCircle) }
+          { default: () => h(CheckmarkCircle) }
         ) : null
       ].filter(Boolean)
     )

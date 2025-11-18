@@ -27,6 +27,24 @@
           :pagination="pagination"
           @update:page="handlePageChange"
         />
+        
+        <!-- 测试按钮 -->
+        <n-card title="测试按钮" style="margin-top: 20px">
+          <n-space>
+            <n-button size="small" type="primary">文字按钮</n-button>
+            <n-button size="small" circle>
+              <template #icon>
+                <n-icon><EyeOutline /></n-icon>
+              </template>
+            </n-button>
+            <n-button size="small">
+              <template #icon>
+                <n-icon><EyeOutline /></n-icon>
+              </template>
+              图标按钮
+            </n-button>
+          </n-space>
+        </n-card>
       </n-space>
     </n-card>
   </div>
@@ -35,7 +53,7 @@
 <script setup>
 import { ref, computed, onMounted, h } from 'vue'
 import { useRouter } from 'vue-router'
-import { useMessage } from 'naive-ui'
+import { useMessage, NIcon } from 'naive-ui'
 import { useMetricsStore } from '@/stores/metrics'
 import {
   EyeOutline,
@@ -152,20 +170,27 @@ const columns = [
   {
     title: '操作',
     key: 'actions',
-    render: (row) => h(
-      'div',
-      { style: { display: 'flex', gap: '8px' } },
-      [
-        h(
-          'n-button',
-          {
-            size: 'small',
-            onClick: () => goToNode(row)
-          },
-          { icon: () => h(EyeOutline) }
-        )
-      ]
-    )
+    render: (row) => {
+      console.log('Rendering actions for row:', row)
+      return h(
+        'div',
+        { style: { display: 'flex', gap: '8px' } },
+        [
+          h(
+            'n-button',
+            {
+              size: 'small',
+              type: 'primary',
+              onClick: () => {
+                console.log('View button clicked for:', row)
+                goToNode(row)
+              }
+            },
+            '查看详情'
+          )
+        ]
+      )
+    }
   }
 ]
 
