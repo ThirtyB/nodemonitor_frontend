@@ -79,6 +79,24 @@
                   {{ authStore.hasPermission('role:create') ? '有权限' : '无权限' }}
                 </n-tag>
               </n-space>
+              <n-space>
+                <n-text>monitor:read:</n-text>
+                <n-tag :type="authStore.hasPermission('monitor:read') ? 'success' : 'error'">
+                  {{ authStore.hasPermission('monitor:read') ? '有权限' : '无权限' }}
+                </n-tag>
+              </n-space>
+              <n-space>
+                <n-text>alert:read:</n-text>
+                <n-tag :type="authStore.hasPermission('alert:read') ? 'success' : 'error'">
+                  {{ authStore.hasPermission('alert:read') ? '有权限' : '无权限' }}
+                </n-tag>
+              </n-space>
+              <n-space>
+                <n-text>alert:manage:</n-text>
+                <n-tag :type="authStore.hasPermission('alert:manage') ? 'success' : 'error'">
+                  {{ authStore.hasPermission('alert:manage') ? '有权限' : '无权限' }}
+                </n-tag>
+              </n-space>
             </n-space>
           </n-descriptions-item>
           <n-descriptions-item label="认证状态">
@@ -138,13 +156,38 @@
         </n-grid-item>
         
         <n-grid-item>
+          <n-card title="系统监控" hoverable>
+            <template #header-extra>
+              <n-button 
+                type="primary" 
+                @click="$router.push('/dashboard/monitor')"
+                :disabled="!authStore.hasPermission('monitor:read')"
+              >
+                监控
+              </n-button>
+            </template>
+            <p>实时监控系统资源使用情况，包括CPU、内存、磁盘等。</p>
+            <n-text v-if="!authStore.hasPermission('monitor:read')" depth="3" type="warning">
+              您没有查看监控数据的权限
+            </n-text>
+          </n-card>
+        </n-grid-item>
+        
+        <n-grid-item>
           <n-card title="告警管理" hoverable>
             <template #header-extra>
-              <n-button type="primary" disabled>
-                即将上线
+              <n-button 
+                type="primary" 
+                @click="$router.push('/dashboard/alerts')"
+                :disabled="!authStore.hasPermission('alert:read')"
+              >
+                告警
               </n-button>
             </template>
             <p>配置和管理系统告警规则，及时获取异常通知。</p>
+            <n-text v-if="!authStore.hasPermission('alert:read')" depth="3" type="warning">
+              您没有查看告警信息的权限
+            </n-text>
           </n-card>
         </n-grid-item>
       </n-grid>

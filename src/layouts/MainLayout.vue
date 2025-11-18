@@ -74,7 +74,11 @@ import {
   ShieldCheckmarkOutline,
   LogOutOutline,
   PersonOutline as PersonIcon,
-  ChevronDown
+  ChevronDown,
+  BarChartOutline,
+  NotificationsOutline,
+  ServerOutline,
+  ListOutline
 } from '@vicons/ionicons5'
 
 const router = useRouter()
@@ -99,6 +103,40 @@ const menuOptions = computed(() => [
     label: '仪表盘',
     key: 'DashboardHome',
     icon: () => h(GridOutline)
+  },
+  {
+    label: '系统监控',
+    key: 'MonitorOverview',
+    icon: () => h(BarChartOutline),
+    children: [
+      {
+        label: '监控总览',
+        key: 'MonitorOverview'
+      },
+      {
+        label: '节点列表',
+        key: 'NodeList'
+      }
+    ]
+  },
+  {
+    label: '告警管理',
+    key: 'AlertList',
+    icon: () => h(NotificationsOutline),
+    children: [
+      {
+        label: '告警列表',
+        key: 'AlertList'
+      },
+      {
+        label: '告警规则',
+        key: 'AlertRules'
+      },
+      {
+        label: '创建规则',
+        key: 'CreateAlertRule'
+      }
+    ]
   },
   {
     label: '用户管理',

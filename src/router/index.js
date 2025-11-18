@@ -64,6 +64,42 @@ const routes = [
         name: 'RoleDetail',
         component: () => import('@/views/roles/RoleDetail.vue'),
         meta: { permission: 'role:read' }
+      },
+      {
+        path: 'monitor',
+        name: 'MonitorOverview',
+        component: () => import('@/views/monitor/MonitorOverview.vue'),
+        meta: { permission: 'monitor:read' }
+      },
+      {
+        path: 'monitor/nodes',
+        name: 'NodeList',
+        component: () => import('@/views/monitor/NodeList.vue'),
+        meta: { permission: 'monitor:read' }
+      },
+      {
+        path: 'monitor/node/:ip',
+        name: 'NodeDetail',
+        component: () => import('@/views/monitor/NodeDetail.vue'),
+        meta: { permission: 'monitor:read' }
+      },
+      {
+        path: 'alerts',
+        name: 'AlertList',
+        component: () => import('@/views/alerts/AlertList.vue'),
+        meta: { permission: 'alert:read' }
+      },
+      {
+        path: 'alerts/rules',
+        name: 'AlertRules',
+        component: () => import('@/views/alerts/AlertRules.vue'),
+        meta: { permission: 'alert:manage' }
+      },
+      {
+        path: 'alerts/rules/create',
+        name: 'CreateAlertRule',
+        component: () => import('@/views/alerts/CreateAlertRule.vue'),
+        meta: { permission: 'alert:manage' }
       }
     ]
   }
